@@ -1,0 +1,59 @@
+/* Tajda Svetek · Summer Dream palette
+   light yellow #FFF9E3 · yellow #FFF1C9 · light orange #FFE9D6 · orange #FFDDC2
+   ocean #0081A7 · deep ocean #006E8F · teal #00AFB9 · peach #FED9B7 · coral #F07167 · ink #0B3C49 */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #FFF9E3; color: #0B3C49; font-family: Nunito, system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
+img, svg { max-width: 100%; }
+a { color: #0B3C49; }
+a:hover { color: #006E8F; }
+:focus-visible { outline: 3px solid #0081A7; outline-offset: 3px; }
+.skip-link { position: absolute; left: -999px; top: 8px; background: #0B3C49; color: #FFF9E3; padding: 8px 16px; border-radius: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+
+.btn { transition: transform .25s ease, box-shadow .25s ease; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(240,113,103,.28); }
+.card { transition: transform .3s ease; }
+.card:hover { transform: translateY(-4px); }
+
+/* Gentle motion in the illustrations */
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes sway { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes breathe { 0%,100% { transform: scale(.94); } 50% { transform: scale(1.06); } }
+@keyframes wave { 0%,100% { transform: skewY(0); } 50% { transform: skewY(-4deg); } }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+.sway { animation: sway 6s ease-in-out infinite; }
+.pulse { animation: pulse 8s ease-in-out infinite; }
+.breathe { animation: breathe 8s ease-in-out infinite; }
+.wave { animation: wave 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Mobile menu */
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #FFE9D6; cursor: pointer; }
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #0B3C49; position: relative; content: ""; }
+.nav-toggle span::before { position: absolute; top: -7px; }
+.nav-toggle span::after { position: absolute; top: 7px; }
+
+/* Contact form choices */
+.choice { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice label { margin: 0; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; background: #FFE9D6; font-weight: 800; }
+.choice input:checked + label { background: #8ED9DD; }
+.choice input:focus-visible + label { outline: 3px solid #0081A7; outline-offset: 3px; }
+.form-error { color: #B3261E; font-weight: 700; margin: 0; }
+.cal-box.is-live { min-height: 640px; padding: 8px !important; }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-flex; }
+  .site-nav { display: none !important; position: absolute; top: 84px; left: 16px; right: 16px; z-index: 20; flex-direction: column; align-items: stretch !important; gap: 4px !important; background: #FFE9D6; border-radius: 24px; padding: 16px; box-shadow: 0 16px 40px rgba(11,60,73,.12); }
+  .site-nav.is-open { display: flex !important; }
+  .site-nav a { padding: 12px; }
+}
+@media (max-width: 640px) {
+  main h1 { font-size: 40px !important; }
+  main h2 { font-size: 30px !important; }
+  main section, main section > div { padding-left: 20px !important; padding-right: 20px !important; }
+  main [style*="repeat(2, minmax(0, 1fr))"] { grid-template-columns: 1fr !important; }
+  main [style*="padding: 40px"] { padding: 28px !important; }
+}

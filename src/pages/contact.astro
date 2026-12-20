@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib";
+import { SITE } from "../config";
+import WaveHi from "../components/illustrations/WaveHi.astro";
+import Teams from "../components/illustrations/Teams.astro";
+---
+<Base title="Contact | Tajda Svetek, Mental Performance Coach" description="Book a free 15-minute chat or send a message. Based in Mosman Park, WA, coaching online everywhere." active="Contact">
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #006E8F">Contact</p><h1 style="margin: 0; font-size: 64px; line-height: 1.04; font-weight: 900; letter-spacing: -0.02em">If you don’t ask, <span style="color: #0081A7">the answer is no.</span></h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 19px; color: #4A6670">Book a free 15-minute chat, or send me a message and I’ll get back to you within 3 days.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="#book" style="display: inline-block; text-decoration: none; background: #F07167; color: #1D2B36; font-weight: 800; padding: 16px 28px; border-radius: 999px">Choose a time for a free chat</a></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0"><div style="width: 100%; max-width: 520px; margin: 0 auto"><WaveHi /></div></div>
+</section>
+<section id="book" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 88px; scroll-margin-top: 24px">
+<h2 style="margin: 0 0 8px; font-size: 42px; line-height: 1.1; font-weight: 900">Pick a time for your free chat</h2>
+<p style="margin: 0 0 28px; max-width: 620px; font-size: 18px; color: #4A6670">15 minutes, online. Choose a time that suits you and it goes straight into my calendar.</p>
+<div id="cal-inline" class="cal-box" style="background: #FFE9D6; border-radius: 32px; padding: 32px; overflow: hidden">
+<p style="margin: 0 0 8px; font-weight: 800; font-size: 20px">The booking calendar will appear here.</p>
+<p style="margin: 0; color: #4A6670">Until then, send a message below or email <a href={`mailto:${SITE.email}`} style="color: #006E8F">{SITE.email}</a> and I’ll find a time with you.</p>
+</div>
+</section>
+
+<section style="background: #FFE9D6"><div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px"><div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 3 1 520px; min-width: 0; background: #FFF9E3; border-radius: 32px; padding: 40px">
+<form id="contact-form" novalidate style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 900">Send a message</h2>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="display: block; margin: 0 0 6px; font-weight: 800">I’m getting in touch as</legend>
+<div class="choice"><input type="radio" name="who" id="who-a" value="Athlete" checked><label for="who-a">An athlete</label><input type="radio" name="who" id="who-c" value="Club, team or coach"><label for="who-c">A club, team or coach</label><input type="radio" name="who" id="who-p" value="Parent"><label for="who-p">A parent</label></div></fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="flex: 1 1 220px"><label for="c-name" style="display: block; margin: 0 0 6px; font-weight: 800">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required style="font: inherit; width: 100%; box-sizing: border-box; padding: 14px 16px; min-height: 50px; border: 2px solid #FFDDC2; border-radius: 16px; background: #FFF9E3; color: #0B3C49"></div><div style="flex: 1 1 220px"><label for="c-email" style="display: block; margin: 0 0 6px; font-weight: 800">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required style="font: inherit; width: 100%; box-sizing: border-box; padding: 14px 16px; min-height: 50px; border: 2px solid #FFDDC2; border-radius: 16px; background: #FFF9E3; color: #0B3C49"></div></div>
+<div><label for="c-sport" style="display: block; margin: 0 0 6px; font-weight: 800">Sport</label><input id="c-sport" name="sport" type="text" style="font: inherit; width: 100%; box-sizing: border-box; padding: 14px 16px; min-height: 50px; border: 2px solid #FFDDC2; border-radius: 16px; background: #FFF9E3; color: #0B3C49"></div>
+<div><label for="c-msg" style="display: block; margin: 0 0 6px; font-weight: 800">What would you like help with?</label><textarea id="c-msg" name="message" rows="5" required style="font: inherit; width: 100%; box-sizing: border-box; padding: 14px 16px; min-height: 50px; border: 2px solid #FFDDC2; border-radius: 16px; background: #FFF9E3; color: #0B3C49; resize: vertical"></textarea></div>
+<p class="form-error" role="alert"></p>
+<button class="btn" type="submit" style="align-self: flex-start; font: inherit; font-weight: 800; border: 0; min-height: 52px; padding: 14px 30px; border-radius: 999px; background: #F07167; color: #1D2B36">Send message</button>
+</form>
+<div id="form-sent" role="status" hidden style="text-align: center; padding: 8px 0">
+<div style="max-width: 260px; margin: 0 auto"><Teams /></div>
+<h2 style="margin: 16px 0 8px; font-size: 32px; font-weight: 900">Thanks for asking!</h2>
+<p style="margin: 0 0 24px; color: #4A6670">I’ll get back to you within 3 days.</p>
+<button id="send-another" type="button" style="font: inherit; font-weight: 800; cursor: pointer; border: 0; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: #CDEFF0; color: #0B3C49">Send another message</button>
+</div>
+</div>
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FFF9E3; border-radius: 32px; padding: 32px"><h2 style="margin: 0 0 8px; font-size: 24px; font-weight: 900">Free 15-minute chat</h2><p style="margin: 0 0 20px; color: #4A6670">Let’s get to know each other and see if we’re a good fit. No pressure.</p><a class="btn" href="#book" style="display: inline-block; text-decoration: none; background: #F07167; color: #1D2B36; font-weight: 800; padding: 16px 28px; border-radius: 999px">Choose a time</a></div>
+<div style="background: #FFF9E3; border-radius: 32px; padding: 32px"><h2 style="margin: 0 0 14px; font-size: 24px; font-weight: 900">Other ways to reach me</h2>
+<p style="margin: 0 0 10px"><strong>Email</strong><br><a href={`mailto:${SITE.email}`} style="color: #006E8F">{SITE.email}</a></p>
+<p style="margin: 0 0 10px"><strong>LinkedIn</strong><br><a href={SITE.linkedin} target="_blank" rel="noopener" style="color: #006E8F">Tajda Svetek</a></p>
+<p style="margin: 0"><strong>Based in</strong><br>{SITE.location}</p></div>
+</div>
+</div></div></section>
+</Base>
+
+<script define:vars={{ formspreeId: SITE.formspreeId, email: SITE.email }}>
+  const form = document.getElementById("contact-form");
+  const sent = document.getElementById("form-sent");
+  const error = form.querySelector(".form-error");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.textContent = "";
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    if (!formspreeId) {
+      const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nI am: ${data.get("who")}\nSport: ${data.get("sport")}\n\n${data.get("message")}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    try {
+      const res = await fetch(`https://formspree.io/f/${formspreeId}`, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error();
+      form.hidden = true; sent.hidden = false;
+    } catch {
+      error.textContent = `Sorry, that didn’t send. Please email me at ${email}.`;
+    }
+  });
+  document.getElementById("send-another").addEventListener("click", () => { form.reset(); form.hidden = false; sent.hidden = true; });
+</script>

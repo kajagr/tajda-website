@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib";
+import TangledMind from "../components/illustrations/TangledMind.astro";
+import Pressure from "../components/illustrations/Pressure.astro";
+import Focus from "../components/illustrations/Focus.astro";
+import Visualisation from "../components/illustrations/Visualisation.astro";
+import Routines from "../components/illustrations/Routines.astro";
+import Goals from "../components/illustrations/Goals.astro";
+import Teams from "../components/illustrations/Teams.astro";
+---
+<Base title="Tajda Svetek | Mental Performance Coach, Perth & Online" description="Mental performance coaching for athletes, clubs and teams in Perth and online. Learn the skills. Become your own coach.">
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #006E8F">Mental Performance Coach · Perth &amp; Online</p><h1 style="margin: 0; font-size: 64px; line-height: 1.04; font-weight: 900; letter-spacing: -0.02em">Learn the skills.<br><span style="color: #0081A7">Become your own coach.</span></h1>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 19px; color: #4A6670">My goal isn’t just to get you through the tough moments, but to give you the mental tools to navigate them on your own: at training, on game day, and beyond.</p>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px"><a data-book class="btn" href={url("contact/")} style="display: inline-block; text-decoration: none; background: #F07167; color: #1D2B36; font-weight: 800; padding: 16px 28px; border-radius: 999px">Book a free 15-minute chat</a><a class="btn" href={url("teams/")} style="display: inline-block; text-decoration: none; background: #CDEFF0; color: #0B3C49; font-weight: 800; padding: 16px 28px; border-radius: 999px">Workshops for groups</a></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0"><div style="width: 100%; max-width: 520px; margin: 0 auto"><TangledMind /></div></div>
+</section>
+<section style="background: #FFE9D6"><div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">What we will be working on</h2><p style="margin: 0 0 40px; max-width: 600px; font-size: 18px; color: #4A6670">Practical mental skills you can take into training, competition and everyday life.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="card" style="background: #FFF9E3; border-radius: 28px; padding: 20px 24px 28px"><div style="width: 100%; max-width: 260px; margin: 0 auto"><Pressure /></div><h3 style="margin: 8px 0 4px; font-size: 21px; font-weight: 900">Performing under pressure</h3><p style="margin: 0; color: #4A6670">Feel the nerves. Use them as fuel.</p></div><div class="card" style="background: #FFF1C9; border-radius: 28px; padding: 20px 24px 28px"><div style="width: 100%; max-width: 260px; margin: 0 auto"><Focus /></div><h3 style="margin: 8px 0 4px; font-size: 21px; font-weight: 900">Focus</h3><p style="margin: 0; color: #4A6670">Lock in and block out the noise.</p></div><div class="card" style="background: #FFF9E3; border-radius: 28px; padding: 20px 24px 28px"><div style="width: 100%; max-width: 260px; margin: 0 auto"><Visualisation /></div><h3 style="margin: 8px 0 4px; font-size: 21px; font-weight: 900">Visualisation</h3><p style="margin: 0; color: #4A6670">See it in your mind. Live it on the day.</p></div><div class="card" style="background: #FFF1C9; border-radius: 28px; padding: 20px 24px 28px"><div style="width: 100%; max-width: 260px; margin: 0 auto"><Routines /></div><h3 style="margin: 8px 0 4px; font-size: 21px; font-weight: 900">Pre-performance routines</h3><p style="margin: 0; color: #4A6670">Build a routine. Trust it every time.</p></div>
+</div></div></section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px"><div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a class="card" href={url("athletes/")} style="flex: 1 1 440px; text-decoration: none; background: #FFE9D6; border-radius: 32px; padding: 32px 40px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div style="flex: 0 0 180px"><div style="width: 100%; max-width: 180px; margin: 0 auto"><Goals /></div></div>
+<div style="flex: 1 1 220px"><h2 style="margin: 0 0 8px; font-size: 30px; font-weight: 900">For athletes</h2><p style="margin: 0 0 14px; color: #4A6670">One-on-one coaching in Perth or online, shaped around your sport and your season.</p><span style="font-weight: 800; color: #006E8F">See how it works →</span></div>
+</a>
+<a class="card" href={url("teams/")} style="flex: 1 1 440px; text-decoration: none; background: #FFE9D6; border-radius: 32px; padding: 32px 40px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div style="flex: 0 0 180px"><div style="width: 100%; max-width: 180px; margin: 0 auto"><Teams /></div></div>
+<div style="flex: 1 1 220px"><h2 style="margin: 0 0 8px; font-size: 30px; font-weight: 900">For clubs and teams</h2><p style="margin: 0 0 14px; color: #4A6670">Workshops that give your squad mental skills they can use from the next training.</p><span style="font-weight: 800; color: #006E8F">Explore workshops →</span></div>
+</a>
+</div></section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 88px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 0 1 380px; min-width: 0; display: flex; justify-content: center; padding: 24px 0">
+<div style="position: relative; width: 360px; max-width: 100%; aspect-ratio: 1 / 1">
+<div class="pulse" style="position: absolute; top: -4%; right: -9%; bottom: -8%; left: 7%; border-radius: 50%; background: #FED9B7"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; overflow: hidden"><img src={url("images/tajda-portrait.jpg")} alt="Tajda Svetek smiling in a Perth garden" style="position: absolute; width: 468px; max-width: none; left: -30%; top: -40%; height: 624px; object-fit: cover; object-position: 56.6865% 54.8965%"></div>
+<span class="bob" style="position: absolute; left: -2%; top: 6%; width: 22px; height: 22px; border-radius: 50%; background: #F07167"></span>
+<span class="bob" style="position: absolute; right: -10%; top: 58%; width: 20px; height: 20px; border-radius: 6px; background: #0081A7; animation-delay: 1.5s"></span>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">Hi, I’m Tajda.</h2><p style="margin: 0 0 22px; font-size: 18px; color: #4A6670">I grew up in Slovenia, studied sport psychology at the University of Limerick and worked with Swim Ireland and professional, semi-professional and elite school-level rugby union teams before making Perth my new home. I bring energy, care and a love of learning to every session, and I believe sport should be enjoyed.</p><a href={url("about/")} style="font-weight: 800; color: #006E8F">Read my story →</a></div>
+</div></section>
+<section style="background: #FFE9D6"><div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 2 1 460px; min-width: 0"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">If you don’t ask, the answer is no.</h2><p style="margin: 0 0 28px; font-size: 19px; color: #4A6670">Breathing is just one skill of many. Book a free 15-minute chat, and let’s find out if I’m the right coach to help you perform at your best.</p><a data-book class="btn" href={url("contact/")} style="display: inline-block; text-decoration: none; background: #F07167; color: #1D2B36; font-weight: 800; padding: 16px 28px; border-radius: 999px">Book a free 15-minute chat</a></div>
+</div></div></section>
+</Base>

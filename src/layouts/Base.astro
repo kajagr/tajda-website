@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../config";
+import { url } from "../lib";
+interface Props { title: string; description: string; active?: string }
+const { title, description, active } = Astro.props;
+const calLink = SITE.calLink;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div style="width: 100%; overflow: hidden">
+      <Header active={active} />
+      <main id="main"><slot /></main>
+      <Footer />
+    </div>
+
+    <!-- Booking calendar (Cal.com). Turns every element with data-book into a booking pop-up,
+         and fills #cal-inline on the Contact page. Does nothing until SITE.calLink is set. -->
+    <script is:inline define:vars={{ calLink }}>
+      if (calLink) {
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", "chat", { origin: "https://app.cal.com" });
+        Cal.ns.chat("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#F07167" } }, hideEventTypeDetails: false, layout: "month_view" });
+        document.querySelectorAll("[data-book]").forEach(function (el) {
+          el.setAttribute("data-cal-link", calLink);
+          el.setAttribute("data-cal-namespace", "chat");
+          el.setAttribute("data-cal-config", '{"layout":"month_view","theme":"light"}');
+          el.addEventListener("click", function (e) { e.preventDefault(); });
+        });
+        var inline = document.getElementById("cal-inline");
+        if (inline) {
+          inline.innerHTML = "";
+          inline.classList.add("is-live");
+          Cal.ns.chat("inline", { elementOrSelector: "#cal-inline", calLink: calLink, config: { layout: "month_view", theme: "light" } });
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+import { url } from "../lib";
+interface Props { active?: string }
+const { active = "" } = Astro.props;
+const links = [
+  { name: "Athletes", href: url("athletes/") },
+  { name: "Teams", href: url("teams/") },
+  { name: "About", href: url("about/") },
+  { name: "Contact", href: url("contact/") },
+];
+const activeStyle = "color: #006E8F; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-color: #F07167;";
+---
+<header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+  <a href={url()} style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 23px; font-weight: 900"><span style="width: 14px; height: 14px; border-radius: 50%; background: #F07167"></span>Tajda Svetek</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 16px; font-weight: 800">
+    {links.map((l) => (
+      <a href={l.href} style={`text-decoration: none; ${active === l.name ? activeStyle : ""}`} aria-current={active === l.name ? "page" : undefined}>{l.name}</a>
+    ))}
+    <a class="btn" data-book href={url("contact/")} style="text-decoration: none; background: #F07167; color: #1D2B36; padding: 12px 22px; border-radius: 999px; text-align: center">Book a free chat</a>
+  </nav>
+</header>
+<script>
+  const t = document.querySelector(".nav-toggle");
+  const n = document.querySelector(".site-nav");
+  t?.addEventListener("click", () => {
+    const open = n?.classList.toggle("is-open");
+    t.setAttribute("aria-expanded", String(open));
+  });
+</script>

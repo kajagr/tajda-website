@@ -1,0 +1,17 @@
+---
+import { url } from "../lib";
+const year = new Date().getFullYear();
+---
+<footer style="background: #FFF1C9">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 40px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-bottom: 32px">
+      <div style="flex: 1 1 280px"><p style="margin: 0 0 8px; display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900"><span style="width: 14px; height: 14px; border-radius: 50%; background: #F07167"></span>Tajda Svetek</p><p style="margin: 0; max-width: 340px; color: #4A6670">Mental performance coaching for athletes, clubs and teams. Mosman Park, Perth and online.</p></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 20px 32px; font-weight: 800"><a href={url("athletes/")} style="text-decoration: none">Athletes</a><a href={url("teams/")} style="text-decoration: none">Teams</a><a href={url("about/")} style="text-decoration: none">About</a><a href={url("contact/")} style="text-decoration: none">Contact</a></nav>
+    </div>
+    <div style="padding-top: 24px; border-top: 2px solid #FFDDC2; font-size: 13.5px; color: #4A6670">
+      <p style="margin: 0 0 8px">I’m a mental performance coach, not a registered psychologist. If you need mental health support, I’ll help you find the right person. In an emergency call 000, or Lifeline on 13 11 14.</p>
+      <p style="margin: 0 0 8px">I acknowledge the Whadjuk Noongar people, the Traditional Custodians of the land where I live and work, and pay my respects to Elders past and present.</p>
+      <p style="margin: 0">© {year} Tajda Svetek</p>
+    </div>
+  </div>
+</footer>
