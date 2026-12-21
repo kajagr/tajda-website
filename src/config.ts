@@ -8,13 +8,13 @@ export const SITE = {
    * write "tajda-svetek/free-chat".
    * Leave empty ("") and every "Book" button simply goes to the Contact page.
    */
-  calLink: "https://cal.com/kaja-gros-z3h3sr/15min",
+  calLink: "https://cal.com/tajda-coaching/15min",
 
   /**
    * Formspree form ID for the contact form (the part after formspree.io/f/).
    * Leave empty and the form opens an email to Tajda instead.
    */
-  formspreeId: "",
+  formspreeId: "xwlbrnqg",
 
   email: "tajdica.svetkova@gmail.com",
   linkedin: "https://www.linkedin.com/in/tajda-svetek-290726218/",

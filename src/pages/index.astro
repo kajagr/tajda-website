@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { url } from "../lib";
+import BreathingCircle from "../components/BreathingCircle.astro";
 import TangledMind from "../components/illustrations/TangledMind.astro";
 import Pressure from "../components/illustrations/Pressure.astro";
 import Focus from "../components/illustrations/Focus.astro";
@@ -41,9 +42,10 @@ import Teams from "../components/illustrations/Teams.astro";
 <span class="bob" style="position: absolute; right: -10%; top: 58%; width: 20px; height: 20px; border-radius: 6px; background: #0081A7; animation-delay: 1.5s"></span>
 </div>
 </div>
-<div style="flex: 1 1 440px; min-width: 0"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">Hi, I’m Tajda.</h2><p style="margin: 0 0 22px; font-size: 18px; color: #4A6670">I grew up in Slovenia, studied sport psychology at the University of Limerick and worked with Swim Ireland and professional, semi-professional and elite school-level rugby union teams before making Perth my new home. I bring energy, care and a love of learning to every session, and I believe sport should be enjoyed.</p><a href={url("about/")} style="font-weight: 800; color: #006E8F">Read my story →</a></div>
+<div style="flex: 1 1 440px; min-width: 0"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">Hi, I’m Tajda.</h2><p style="margin: 0 0 22px; font-size: 18px; color: #4A6670">I grew up in Slovenia, studied sport psychology at the University of Limerick and worked with Swim Ireland and professional, semi-professional and elite school-level rugby union teams before making Perth my new home. I bring energy, care and love of learning to every session, and I believe sport should be enjoyed.</p><a href={url("about/")} style="font-weight: 800; color: #006E8F">Read my story →</a></div>
 </div></section>
 <section style="background: #FFE9D6"><div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<BreathingCircle />
 <div style="flex: 2 1 460px; min-width: 0"><h2 style="margin: 0 0 12px; font-size: 42px; line-height: 1.1; font-weight: 900">If you don’t ask, the answer is no.</h2><p style="margin: 0 0 28px; font-size: 19px; color: #4A6670">Breathing is just one skill of many. Book a free 15-minute chat, and let’s find out if I’m the right coach to help you perform at your best.</p><a data-book class="btn" href={url("contact/")} style="display: inline-block; text-decoration: none; background: #F07167; color: #1D2B36; font-weight: 800; padding: 16px 28px; border-radius: 999px">Book a free 15-minute chat</a></div>
 </div></div></section>
 </Base>

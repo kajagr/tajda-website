@@ -1,0 +1,49 @@
+---
+// A 30-second breathing reset: the circle grows (breathe in, 4 s) and shrinks (breathe out, 4 s).
+---
+<div class="breathe-tool" data-breathe>
+  <div class="breathe-ring">
+    <div class="breathe-circle"></div>
+    <p class="breathe-cue" aria-live="polite">Ready?</p>
+  </div>
+  <button class="btn breathe-btn" type="button">Start breathing</button>
+</div>
+
+<style>
+  .breathe-tool { flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .breathe-ring { position: relative; width: 260px; height: 260px; max-width: 100%; border-radius: 50%; border: 2px dashed #0081A7; display: flex; align-items: center; justify-content: center; }
+  .breathe-circle { width: 240px; height: 240px; border-radius: 50%; background: #00AFB9; transform: scale(0.55); }
+  .breathe-circle.is-running { animation: breatheCircle 8s ease-in-out infinite; }
+  .breathe-cue { position: absolute; margin: 0; font-size: 21px; font-weight: 900; color: #0B3C49; }
+  .breathe-btn { font: inherit; font-weight: 800; border: 0; min-height: 48px; padding: 12px 26px; border-radius: 999px; background: #CDEFF0; color: #0B3C49; }
+  @keyframes breatheCircle { 0%, 100% { transform: scale(0.55); } 50% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .breathe-circle.is-running { animation: none; transform: scale(0.8); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-breathe]").forEach((box) => {
+    const circle = box.querySelector(".breathe-circle")!;
+    const cue = box.querySelector(".breathe-cue")!;
+    const button = box.querySelector("button")!;
+    let timer: number | undefined;
+    let phase = 0;
+    button.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = undefined;
+        circle.classList.remove("is-running");
+        cue.textContent = "Ready?";
+        button.textContent = "Start breathing";
+        return;
+      }
+      phase = 0;
+      circle.classList.add("is-running");
+      cue.textContent = "Breathe in";
+      button.textContent = "Stop";
+      timer = window.setInterval(() => {
+        phase += 1;
+        cue.textContent = phase % 2 === 0 ? "Breathe in" : "Breathe out";
+      }, 4000);
+    });
+  });
+</script>
